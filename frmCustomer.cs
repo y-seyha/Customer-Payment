@@ -22,8 +22,8 @@ namespace Customer_Form
         {
             cboNames.Items.Add("Mike Smith");
             cboNames.Items.Add("Nancy Johnes");
+            cboNames.SelectedIndexChanged += DataChanged;
 
-            
         }
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -57,10 +57,12 @@ namespace Customer_Form
         private void btnSelectPayment_Click(object sender, EventArgs e)
         {
             Form paymentForm = new Payment();
-            DialogResult selectdButton = paymentForm.ShowDialog(); 
-            if(selectdButton == DialogResult.OK)
-                lblPayment.Text = (string) paymentForm.Tag; 
-            
+            DialogResult selectdButton = paymentForm.ShowDialog();
+            if (selectdButton == DialogResult.OK)
+            {
+                lblPayment.Text = (string)paymentForm.Tag;
+                isDataSaved = false;
+            }
 
         }
 
@@ -91,8 +93,10 @@ namespace Customer_Form
 
         private void frmCustomer_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if(isDataSaved == false)
+          
+            if (isDataSaved == false)
             {
+                
                 string message = "This form contains unsaved data .\n\n" + "Do you want to save it?"; 
 
                 DialogResult button = MessageBox.Show(message,"Customer", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
